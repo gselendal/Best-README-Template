@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portisan 25.12.2026 EUR teklifi ile URTIM 16.12.2026 EUR teklifinin birim fiyat karşılaştırması."""
+"""Portisan revize 25.12.2026 EUR teklifi ile URTIM 16.12.2026 EUR teklifinin birim fiyat karşılaştırması."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ OUT = ROOT / "Portisan_URTIM_Birim_Fiyat_Karsilastirma_2026-12-16_vs_2026-12-25.
 
 PORTISAN_PDF = Path(
     "/home/ubuntu/.cursor/projects/agent-repos-Best-README-Template/uploads/"
-    "F_YAT_TEKL_F__ALI_MASI_2026_12_25___8461.pdf"
+    "REV_ZE_F_YAT_TEKL_F__ALI_MASI_2026_12_25___a1ee.pdf"
 )
 URTIM_PDF = Path(
     "/home/ubuntu/.cursor/projects/agent-repos-Best-README-Template/uploads/"
@@ -456,8 +456,8 @@ def write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim):
     ws.merge_cells("A2:I2")
     ws.merge_cells("A3:I3")
     ws["A1"] = "PORTİSAN – URTİM  ·  BİRİM FİYAT KARŞILAŞTIRMA RAPORU"
-    ws["A2"] = "Portisan 25.12.2026 EUR teklifi (Rönesans)   vs   URTİM 16.12.2026 EUR teklifi (RENCONS / Arctic LNG 2)"
-    ws["A3"] = "Her iki teklif EUR  |  KDV ve nakliye hariç  |  Karşılaştırma indirimli birim fiyat üzerinden"
+    ws["A2"] = "Portisan revize 25.12.2026 EUR teklifi (Rönesans)   vs   URTİM 16.12.2026 EUR teklifi (RENCONS / Arctic LNG 2)"
+    ws["A3"] = "Her iki teklif EUR  |  KDV ve nakliye hariç  |  Karşılaştırma indirimli birim fiyat üzerinden  |  Portisan kaynağı revize teklif"
     for r, fill, font, h in (
         (1, fill_navy, font_white_title, 28),
         (2, fill_navy, font_white_sub, 20),
@@ -505,7 +505,7 @@ def write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim):
 
     ws["A8"] = "1. Teklif kimliği ve kapsam"
     ws["A8"].font = font_section
-    headers = ["Alan", "URTİM 16.12.2026", "Portisan 25.12.2026", "Not"]
+    headers = ["Alan", "URTİM 16.12.2026", "Portisan revize 25.12.2026", "Not"]
     for i, h in enumerate(headers, 1):
         ws.cell(9, i, h)
     apply_header_row(ws, 9, 1, 4)
@@ -514,7 +514,7 @@ def write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim):
         ("Tedarikçi", "URTİM Kalıp ve İskele Sistemleri", "Portisan İskele ve Kalıp San. A.Ş.", "Farklı üretici / farklı sistem"),
         ("Müşteri", "RENCONS / Arctic LNG 2", "Rönesans / Cevdet Bey", "Müşteri unvanları farklı"),
         ("Teklif no", "33-388-03-0301G", "PDF'de yok", ""),
-        ("Tarih", "16.12.2026", "25.12.2026", "9 gün ara"),
+        ("Tarih", "16.12.2026", "25.12.2026 revize", "9 gün ara; Portisan dosyası güncellendi"),
         ("Para birimi", "EUR", "EUR", "Kur çevrimi gerekmedi"),
         ("Satır toplamı", f"{tr_num(u_total)} EUR", f"{tr_num(p_total)} EUR", "Kapsam ve metraj farklı"),
         ("Toplam ağırlık", f"{tr_num(u_kg)} kg", f"{tr_num(p_kg)} kg", ""),
@@ -541,7 +541,7 @@ def write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim):
         "Teklifler farklı müşteri, farklı sistem ve farklı metraj içerir. Portisan flanşlı iskele, URTİM Fly sistemidir. Eşleştirme işlevsel ölçü üzerinden yapıldı.",
         f"Eşleşen {len(matches)} kalemde Portisan birim fiyatı URTİM'e göre ortalama {avg_all:+.2%} seviyesindedir. Negatif değer Portisan'ın daha ucuz olduğunu gösterir.",
         f"Yüksek güven grubunda (başlangıç ayağı ve 100–500 cm borular) ortalama fark {avg_y:+.2%}. Orta güven grubunda ortalama fark {avg_o:+.2%}.",
-        f"Portisan genel toplamı {tr_num(p_total)} EUR / {tr_num(p_kg)} kg; URTİM {tr_num(u_total)} EUR / {tr_num(u_kg)} kg. Genel toplamlar kapsam farkı nedeniyle tek başına karar ölçütü değildir.",
+        f"Portisan revize genel toplamı {tr_num(p_total)} EUR / {tr_num(p_kg)} kg; URTİM {tr_num(u_total)} EUR / {tr_num(u_kg)} kg. Önceki Portisan toplamı 7.087.528,28 EUR idi. Revizede LOT 1-2 ve tüm birim fiyatlar aynı kaldı; LOT 3 miktarları düştü.",
         "Dikmelerde URTİM aynı boy için birden fazla kartela kullanır (dikey eleman, bitiş elemanı, ST52). Karşılaştırmada ana dikey eleman veya en yakın bitiş elemanı seçildi; alternatifler 06_Sadece_Bir_Teklif sayfasındadır.",
         "Portisan LOT 3 teklifinde tekerlekli ayar mili, 600 cm boru ve dönerli kelepçe vardır. URTİM listesinde hybrid makas, payanda ve merdiven kalemleri vardır; bunlar eşleşmedi.",
         "Portisan çapraz 215 ve 236 kodları farklı ölçülerde aynı birim fiyatla tekrar eder. Karşılaştırmada kod bazında tekilleştirildi.",
@@ -597,7 +597,7 @@ def write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim):
         ("01_Ozet", "Yönetici özeti ve ana bulgular"),
         ("02_Birim_Fiyat", "Eşleşen kalemlerin birim fiyat karşılaştırması (ana rapor)"),
         ("03_Yuksek_Guven", "Başlangıç ayağı ve boru kalemleri"),
-        ("04_Portisan_Detay", "25.12.2026 Portisan EUR teklif satırları"),
+        ("04_Portisan_Detay", "25.12.2026 revize Portisan EUR teklif satırları"),
         ("05_URTIM_Detay", "16.12.2026 URTİM EUR teklif satırları"),
         ("06_Sadece_Bir_Teklif", "Yalnızca bir listede kalan kalemler"),
         ("07_Metodoloji", "Eşleştirme kuralları ve hesaplar"),
@@ -742,8 +742,8 @@ def write_portisan_detail(wb, rows):
     set_widths(ws, [12, 8, 16, 10, 68, 12, 16, 16, 16, 20, 12])
     ws.merge_cells("A1:K1")
     ws.merge_cells("A2:K2")
-    ws["A1"] = "PORTİSAN 25.12.2026 FİYAT TEKLİFİ  ·  SATIR DETAYI (EUR)"
-    ws["A2"] = "Rönesans  |  LOT 1-2 ve LOT 3  |  İndirimli fiyatlar"
+    ws["A1"] = "PORTİSAN REVİZE 25.12.2026 FİYAT TEKLİFİ  ·  SATIR DETAYI (EUR)"
+    ws["A2"] = "Rönesans  |  LOT 1-2 ve LOT 3  |  İndirimli fiyatlar  |  Kaynak: REVİZE FİYAT TEKLİF ÇALIŞMASI_2026_12_25_€.pdf"
     for c in range(1, 12):
         ws.cell(1, c).fill = fill_navy
         ws.cell(2, c).fill = fill_navy2
@@ -913,8 +913,9 @@ def write_metodoloji(wb):
     ws["B1"].fill = fill_navy
     ws.row_dimensions[1].height = 28
     rows = [
-        ("Amaç", "Portisan 25.12.2026 EUR teklifi ile URTİM 16.12.2026 EUR teklifinin indirimli birim fiyatlarını karşılaştırmak."),
-        ("Kaynak belgeler", "FİYAT TEKLİF ÇALIŞMASI_2026_12_25_€.pdf ve urtim_33-388-03-0301G.pdf"),
+        ("Amaç", "Portisan revize 25.12.2026 EUR teklifi ile URTİM 16.12.2026 EUR teklifinin indirimli birim fiyatlarını karşılaştırmak."),
+        ("Kaynak belgeler", "REVİZE FİYAT TEKLİF ÇALIŞMASI_2026_12_25_€.pdf ve urtim_33-388-03-0301G.pdf"),
+        ("Revize kapsamı", "LOT 1-2 değişmedi. LOT 3 içinde dikme 150/300, tekerlek, yatay 104/135/150 ve yatay çapraz 109*109 / 109*140 miktarları düştü. Birim fiyatlar önceki 25.12.2026 teklifiyle aynıdır."),
         ("Para birimi", "Her iki teklif EUR olduğu için kur çevrimi yapılmadı."),
         ("Birim fiyat hesabı", "Karşılaştırmada kullanılan birim fiyat = satır satış tutarı / miktar."),
         ("Portisan tekilleştirme", "Aynı işlevdeki LOT 1-2 ve LOT 3 satırları miktar ve tutar toplanarak birleştirildi. Çapraz 215 ve 236 kodları farklı ölçülerde aynı fiyatla geçtiği için kod/işlev bazında tekilleştirildi."),
@@ -956,7 +957,7 @@ def main():
     matches, used_p, used_u = build_matches(portisan, urtim)
     wb = Workbook()
     summary = write_ozet(wb, matches, port_rows, urt_rows, portisan, urtim)
-    write_birim(wb, matches, "02_Birim_Fiyat", "BİRİM FİYAT KARŞILAŞTIRMASI  ·  PORTİSAN 25.12.2026 vs URTİM 16.12.2026")
+    write_birim(wb, matches, "02_Birim_Fiyat", "BİRİM FİYAT KARŞILAŞTIRMASI  ·  PORTİSAN REVİZE 25.12.2026 vs URTİM 16.12.2026")
     write_birim(
         wb, matches, "03_Yuksek_Guven",
         "YÜKSEK GÜVEN  ·  BAŞLANGIÇ AYAĞI VE BAĞLANTI BORULARI",
